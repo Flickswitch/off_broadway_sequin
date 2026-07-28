@@ -1,12 +1,13 @@
 defmodule OffBroadwaySequin.MixProject do
   use Mix.Project
 
-  @github "https://github.com/sequinstream/off_broadway_sequin"
+  @github "https://github.com/Flickswitch/off_broadway_sequin"
+  @upstream "https://github.com/sequinstream/off_broadway_sequin"
 
   def project do
     [
       app: :off_broadway_sequin,
-      version: "0.1.3",
+      version: "0.2.0",
       elixir: "~> 1.13",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
@@ -27,14 +28,15 @@ defmodule OffBroadwaySequin.MixProject do
   end
 
   defp description do
-    "A Sequin consumer for Broadway"
+    "A Sequin consumer for Broadway. Flickswitch fork: adds draining support, " <>
+      "a poll interval for empty streams, and demand chunking for the Sequin API limit."
   end
 
   defp package do
     [
       licenses: ["MIT"],
-      links: %{GitHub: @github},
-      maintainers: ["Anthony Accomazzo", "Carter Pedersen"]
+      links: %{"GitHub" => @github, "Upstream" => @upstream},
+      maintainers: ["Flickswitch"]
     ]
   end
 
